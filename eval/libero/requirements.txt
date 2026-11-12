@@ -1,0 +1,17 @@
+# LIBERO simulator environment for the drawer evaluations (Fig. 3b, 3c).
+# Versions match the environment that produced the paper results. The policy itself runs in the training
+# environment (see the top-level requirements) through a subprocess worker.
+--extra-index-url https://download.pytorch.org/whl/cpu
+hf-libero==0.1.4
+robosuite==1.4.0
+mujoco==3.8.1
+bddl==1.0.1
+robomimic==0.2.0
+numpy==2.2.6
+scipy==1.18.0
+numba==0.66.0
+torch==2.11.0
+PyYAML==6.0.3
+imageio==2.37.4
+imageio-ffmpeg==0.6.0
+matplotlib==3.11.1

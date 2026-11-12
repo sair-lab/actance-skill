@@ -1,0 +1,238 @@
+{
+  "wooden_cabinet": {
+    "original": {
+      "robot_base_world_m": [
+        -0.66,
+        0.0,
+        0.912
+      ],
+      "cabinet_base_world_m": [
+        0.09041168988591605,
+        0.009398197043239886,
+        0.905
+      ],
+      "cabinet_minus_robot_m": [
+        0.7504116898859161,
+        0.009398197043239886,
+        -0.007000000000000006
+      ],
+      "cabinet_base_quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "table_top_z_m": 0.9,
+      "table_xy_world_m": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.6,
+          0.6
+        ]
+      ]
+    },
+    "current": {
+      "robot_base_world_m": [
+        -0.66,
+        0.0,
+        0.912
+      ],
+      "cabinet_base_world_m": [
+        0.09041168988591605,
+        0.009398197043239886,
+        0.905
+      ],
+      "cabinet_yaw_rad": -1.5582729268519364,
+      "drawer_open_direction_world": [
+        -0.9999215832518201,
+        -0.012523072593149078
+      ],
+      "bases_fixed": true
+    },
+    "placement": {
+      "coordinate_frame": "world",
+      "fixed_cabinet_base_z_m": 0.905,
+      "fixed_yaw_rad": -1.5582729268519364,
+      "closed_cabinet_base_xy_m": [
+        [
+          -0.3893209424614333,
+          0.3867840173358298
+        ],
+        [
+          -0.46760022648575084,
+          0.47430686196764804
+        ]
+      ],
+      "all_drawers_open_base_xy_m": [
+        [
+          -0.22933348914114204,
+          0.3867840173358298
+        ],
+        [
+          -0.46760022648575084,
+          0.47430686196764804
+        ]
+      ],
+      "note": "Footprint inside original tabletop at fixed yaw; not a robot collision or reachability guarantee."
+    },
+    "counts": {
+      "before": {
+        "bodies": 28,
+        "geoms": 126
+      },
+      "after": {
+        "bodies": 22,
+        "geoms": 108,
+        "joints": 12
+      }
+    },
+    "home_qpos": [
+      0.0,
+      -0.161037389,
+      0.0,
+      -2.44459747,
+      0.0,
+      2.2267522,
+      0.7853981633974483,
+      0.020833,
+      -0.020833,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "controls": {
+      "center_definition": "closed-cabinet local geometric bounding-box center, including handles",
+      "center_local_m": [
+        0.0035583212032857733,
+        0.0008021204167235618,
+        0.11378840491903086
+      ],
+      "default_center_world_m": [
+        0.09125830851770338,
+        0.00585019988413893,
+        1.018788404919031
+      ]
+    }
+  },
+  "white_cabinet": {
+    "original": {
+      "robot_base_world_m": [
+        -0.66,
+        0.0,
+        0.912
+      ],
+      "cabinet_base_world_m": [
+        0.09041168988591605,
+        0.009398197043239886,
+        0.905
+      ],
+      "cabinet_minus_robot_m": [
+        0.7504116898859161,
+        0.009398197043239886,
+        -0.007000000000000006
+      ],
+      "cabinet_base_quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "table_top_z_m": 0.9,
+      "table_xy_world_m": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.6,
+          0.6
+        ]
+      ]
+    },
+    "current": {
+      "robot_base_world_m": [
+        -0.66,
+        0.0,
+        0.912
+      ],
+      "cabinet_base_world_m": [
+        0.09041168988591605,
+        0.009398197043239886,
+        0.905
+      ],
+      "cabinet_yaw_rad": -1.5582729268519364,
+      "drawer_open_direction_world": [
+        -0.9999215832518201,
+        -0.012523072593149078
+      ],
+      "bases_fixed": true
+    },
+    "placement": {
+      "coordinate_frame": "world",
+      "fixed_cabinet_base_z_m": 0.905,
+      "fixed_yaw_rad": -1.5582729268519364,
+      "closed_cabinet_base_xy_m": [
+        [
+          -0.3893209424614333,
+          0.3867840173358298
+        ],
+        [
+          -0.46760022648575084,
+          0.47430686196764804
+        ]
+      ],
+      "all_drawers_open_base_xy_m": [
+        [
+          -0.22933348914114204,
+          0.3867840173358298
+        ],
+        [
+          -0.46760022648575084,
+          0.47430686196764804
+        ]
+      ],
+      "note": "Footprint inside original tabletop at fixed yaw; not a robot collision or reachability guarantee."
+    },
+    "counts": {
+      "before": {
+        "bodies": 28,
+        "geoms": 126
+      },
+      "after": {
+        "bodies": 22,
+        "geoms": 108,
+        "joints": 12
+      }
+    },
+    "home_qpos": [
+      0.0,
+      -0.161037389,
+      0.0,
+      -2.44459747,
+      0.0,
+      2.2267522,
+      0.7853981633974483,
+      0.020833,
+      -0.020833,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "controls": {
+      "center_definition": "closed-cabinet local geometric bounding-box center, including handles",
+      "center_local_m": [
+        0.0035583212032857733,
+        0.0008021204167235618,
+        0.11378840491903086
+      ],
+      "default_center_world_m": [
+        0.09125830851770338,
+        0.00585019988413893,
+        1.018788404919031
+      ]
+    }
+  }
+}

@@ -1,0 +1,667 @@
+[
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link0.stl",
+    "file": "assets/dfc6d94330de_link0.stl",
+    "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link1.stl",
+    "file": "assets/d24e332dffcc_link1.stl",
+    "sha256": "d24e332dffccf260b91d05dde17c5998bb9559d37da8608a8ee5213d9661f603"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link2.stl",
+    "file": "assets/370f7605a0fa_link2.stl",
+    "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link3.stl",
+    "file": "assets/0a8d638b9349_link3.stl",
+    "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link4.stl",
+    "file": "assets/0180ebb5772e_link4.stl",
+    "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link5.stl",
+    "file": "assets/dd17e688c787_link5.stl",
+    "sha256": "dd17e688c7870e722283525879643d53a74c0024d328b0e14b034b54c8b6c31a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link6.stl",
+    "file": "assets/20b768e99a0e_link6.stl",
+    "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_0.obj",
+    "file": "assets/6c4415add409_link0_vis_0.obj",
+    "sha256": "6c4415add409c161a92dc7cccbecf6819a3a92aba3b0cf043cd513b58aa23257"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_1.obj",
+    "file": "assets/ac248e0725c1_link0_vis_1.obj",
+    "sha256": "ac248e0725c1eb29a0dd6490fc8d349dc57c5c3f51f15752266d4cc55753e1ee"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_2.obj",
+    "file": "assets/e112cdf4c907_link0_vis_2.obj",
+    "sha256": "e112cdf4c9071ae6c277ae9c92b165060d02bc8b954da7df24e67aaf11deede0"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_3.obj",
+    "file": "assets/ba273f526f3b_link0_vis_3.obj",
+    "sha256": "ba273f526f3b3d4e8489ddd89813f5d109f0e289ca993550c9a06beca5a83416"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_4.obj",
+    "file": "assets/df932880c830_link0_vis_4.obj",
+    "sha256": "df932880c83025fdef4a8366926679c924adb395c3313aa445c151387c5a12b3"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_5.obj",
+    "file": "assets/ae616a8d1133_link0_vis_5.obj",
+    "sha256": "ae616a8d11339861af3b83d6bf1d0d1038c61984a7ddae5af93ffb96cc32a122"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_6.obj",
+    "file": "assets/d9b40045d90e_link0_vis_6.obj",
+    "sha256": "d9b40045d90e0202640437e66dc9b02c5c449b9169f97d70099dfc35a88f2eb4"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_7.obj",
+    "file": "assets/c61618cad139_link0_vis_7.obj",
+    "sha256": "c61618cad1396e6a134ba8b32ec754fc67bd576d411417142f1a36f4003c7017"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_8.obj",
+    "file": "assets/82b9aedf8ff5_link0_vis_8.obj",
+    "sha256": "82b9aedf8ff51ebde219529fa366c079311f5528203276cd1eedfcba90574d52"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_9.obj",
+    "file": "assets/00b9daacb7c1_link0_vis_9.obj",
+    "sha256": "00b9daacb7c18b0ab071b089515b9e87a8785abafb36cf63355e3b8afdce8022"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_10.obj",
+    "file": "assets/b4b1a66f689d_link0_vis_10.obj",
+    "sha256": "b4b1a66f689dededc8c45cc2fc01aa3bdf8f2cf689ee83eb3db0f9400af9883f"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_11.obj",
+    "file": "assets/3f22c5743662_link0_vis_11.obj",
+    "sha256": "3f22c57436629d8f1d06650f105a822cb3b85f071f3c268210561abf2812b809"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link1_vis/link1_vis.obj",
+    "file": "assets/912779814d93_link1_vis.obj",
+    "sha256": "912779814d93a7d2c6f0413f6eb5042291b08e11b3dae769019aaa0ddb64e23f"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link2_vis/link2_vis.obj",
+    "file": "assets/96c6ea002e2c_link2_vis.obj",
+    "sha256": "96c6ea002e2c6474ac1473014e3f0df1f90b7aa2beb5c6182671fda890a3cb74"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_0.obj",
+    "file": "assets/b2119dee4b4a_link3_vis_0.obj",
+    "sha256": "b2119dee4b4a5e3a5bdac57b7fa04d379da8af502860496946a90c1b904db590"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_1.obj",
+    "file": "assets/ebfed3850a69_link3_vis_1.obj",
+    "sha256": "ebfed3850a693ac1a1b97a418742ec98355f7008de1e14037cdbdbc75a0d5fb9"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_2.obj",
+    "file": "assets/81e20d3187dc_link3_vis_2.obj",
+    "sha256": "81e20d3187dcafcc4ce8bca69c74d6ad985491d263939a93b6aac8b478a4cc86"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_3.obj",
+    "file": "assets/53abcab5d93f_link3_vis_3.obj",
+    "sha256": "53abcab5d93f13797f34450929dfe8c0ddbcd72266130611487d10be23cd736a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_0.obj",
+    "file": "assets/591f8533b402_link4_vis_0.obj",
+    "sha256": "591f8533b4020ebbaafc4a4cb62c7e0988f204879dd1cbd30a78c3bc197f380b"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_1.obj",
+    "file": "assets/3c1a7e83814a_link4_vis_1.obj",
+    "sha256": "3c1a7e83814a54522b91dc069e2448b6f0ca10149869fd68713e97e9f1dd5d05"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_2.obj",
+    "file": "assets/931bdb58e44e_link4_vis_2.obj",
+    "sha256": "931bdb58e44e8b328842708e00ef80c0e8e48f47949804b7c8b10dc8e9d8dbf2"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_3.obj",
+    "file": "assets/dd8ab577710f_link4_vis_3.obj",
+    "sha256": "dd8ab577710fbe454ca463f0d69edf36f717d2868355288a76b77f586a384aa9"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_0.obj",
+    "file": "assets/65417fb042a3_link5_vis_0.obj",
+    "sha256": "65417fb042a34286b6aa5fee2e0a7ff60a567f1296738f985b666cd319fb3d7a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_1.obj",
+    "file": "assets/f61bc98778d9_link5_vis_1.obj",
+    "sha256": "f61bc98778d9e22a422ac2a339603d606b8e6af7727d8629a442cc04419a2789"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_2.obj",
+    "file": "assets/ebca16efc559_link5_vis_2.obj",
+    "sha256": "ebca16efc559c30fa812168764d0b4b353049965bdc6cbbf25708a945948b2b4"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_0.obj",
+    "file": "assets/e66366f5bdd2_link6_vis_0.obj",
+    "sha256": "e66366f5bdd2a04b75d17abd251019bf59b57f3f74dcfdbefa870c437121b790"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_1.obj",
+    "file": "assets/05fa8ccb4bc5_link6_vis_1.obj",
+    "sha256": "05fa8ccb4bc50585862c374a2c1e2a072c6422b6e3088404767d5bb7fc714500"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_2.obj",
+    "file": "assets/a7aaca55658b_link6_vis_2.obj",
+    "sha256": "a7aaca55658be11af36f2388a1c674d6ce09973dd8b9f87c30bf00bb245b55e8"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_3.obj",
+    "file": "assets/ad289bd24071_link6_vis_3.obj",
+    "sha256": "ad289bd24071568198d907b001ae659676637b6c868212ad1d49177a2352bb7b"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_4.obj",
+    "file": "assets/606af8cc5fe3_link6_vis_4.obj",
+    "sha256": "606af8cc5fe30b63a2a28c0c78b423c780ca3b73cc88356570a92145941ffde8"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_5.obj",
+    "file": "assets/06d573ce2e04_link6_vis_5.obj",
+    "sha256": "06d573ce2e042a4ffbf080e79ae1cdc84e3a63e4d1bf72272d81410789bb61d6"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_6.obj",
+    "file": "assets/4382b6e12dc5_link6_vis_6.obj",
+    "sha256": "4382b6e12dc5dbcc1ca3fdc595dd82e73e1dc4a6b8ceca545bfdd0338ca12d21"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_7.obj",
+    "file": "assets/2777f3311599_link6_vis_7.obj",
+    "sha256": "2777f33115993dec3af8eb6d614af6165ae2836ffd1ea4e41849ed32c5a60326"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_8.obj",
+    "file": "assets/aef37fabd21f_link6_vis_8.obj",
+    "sha256": "aef37fabd21f209461bdb9ed6873ebc3ded6807bb01ec88cf1a002499ae629d2"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_9.obj",
+    "file": "assets/c1a724681906_link6_vis_9.obj",
+    "sha256": "c1a7246819060a248d61291ae3a9a629f7e11d866090f32729e6e434eda7cefd"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_10.obj",
+    "file": "assets/a846ef010d10_link6_vis_10.obj",
+    "sha256": "a846ef010d109e6e66bfd67f995263c4cef5e2e0a56560c3ce6831e0abc8c07b"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_11.obj",
+    "file": "assets/ffd2103606b3_link6_vis_11.obj",
+    "sha256": "ffd2103606b3288c98c3c3f29cccb3e202dc12d92d58225e4fbf5ef023a8c28f"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_12.obj",
+    "file": "assets/bc34f87c7005_link6_vis_12.obj",
+    "sha256": "bc34f87c700531402a64cde7f7f9f25c4f5351ce6ec96f3b078e75a55b70bd42"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_13.obj",
+    "file": "assets/a476a77077ee_link6_vis_13.obj",
+    "sha256": "a476a77077eeec8bdb0db07163dd20f8213e2106c6d88ac554346293434bd479"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_14.obj",
+    "file": "assets/289cbb1e35b0_link6_vis_14.obj",
+    "sha256": "289cbb1e35b09f158dcaf7025d815d76f935e2d5ca956bb03d25c5f10748af51"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_15.obj",
+    "file": "assets/f66985ec70db_link6_vis_15.obj",
+    "sha256": "f66985ec70db62eec18669848e53c1509ac4e68d6b97a58874fedc180c1cd85c"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_16.obj",
+    "file": "assets/45af20fc7885_link6_vis_16.obj",
+    "sha256": "45af20fc788566fdc76053167264685792f20f22c683dfd0cc382d8c8bbb640a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_0.obj",
+    "file": "assets/2d35397b9d92_link7_vis_0.obj",
+    "sha256": "2d35397b9d9289e3cfaa9de5cf689185b5d3b0bba7b204efffbc8443ea9c615d"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_1.obj",
+    "file": "assets/32ca565d7e39_link7_vis_1.obj",
+    "sha256": "32ca565d7e3923a9b10a536043845d28911756de976f51c84e426aea3cc719ab"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_2.obj",
+    "file": "assets/da959a052900_link7_vis_2.obj",
+    "sha256": "da959a052900a8d03914b03bf0cd79662a49c2462e1737cc177591be33be5951"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_3.obj",
+    "file": "assets/6af511591755_link7_vis_3.obj",
+    "sha256": "6af51159175526f823c37a59fc22e78ebad90809662d30e154da8cbabf355bd2"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_4.obj",
+    "file": "assets/b72d69f2da72_link7_vis_4.obj",
+    "sha256": "b72d69f2da72512b48c0c418a7169b023d5bcddb12e894fe97bf8eeee57e5090"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_5.obj",
+    "file": "assets/d91d2892366a_link7_vis_5.obj",
+    "sha256": "d91d2892366a36f82f5bfc7e0fe60b360faf5ace94f8ba1ef38b15d6d9c4ffac"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_6.obj",
+    "file": "assets/6f8e94925a34_link7_vis_6.obj",
+    "sha256": "6f8e94925a34c5e0fecae66c11460d7c4ff70dcf448a5da6de14e1badf0e71da"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_7.obj",
+    "file": "assets/36957666d65f_link7_vis_7.obj",
+    "sha256": "36957666d65f3bee84661c5d8276711b4958aae10c9a5192c0fdfd5a8b7f7770"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/hand.stl",
+    "file": "assets/94493e94f30f_hand.stl",
+    "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/hand_vis.stl",
+    "file": "assets/fdeb1a924b8d_hand_vis.stl",
+    "sha256": "fdeb1a924b8d0f1f997f47d6d8af102c7290a1d5144145efdc39501dc13f0fa1"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/finger.stl",
+    "file": "assets/2d07a740392f_finger.stl",
+    "sha256": "2d07a740392f3b9b0816f65d64fff9927d3d57c897870fc4b6ff9c56fff3a0c8"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/finger_vis.stl",
+    "file": "assets/e49613148a74_finger_vis.stl",
+    "sha256": "e49613148a74f1ba9b5793813078e5becf15833e0296073dc1c523508be35ae4"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png",
+    "file": "assets/9aaa94ef4cd6_dark_fine_wood.png",
+    "sha256": "9aaa94ef4cd61592b566569bba3569276a38ea5ff22ed4b978b77b038b38a11f"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/visual/wooden_cabinet_top_vis.msh",
+    "file": "assets/2b7c08ad3740_wooden_cabinet_top_vis.msh",
+    "sha256": "2b7c08ad3740ad45965eaedd9cf07f64ea12dd4044cac7e71fa5b601b4cbb481"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png",
+    "file": "assets/9aaa94ef4cd6_dark_fine_wood.png",
+    "sha256": "9aaa94ef4cd61592b566569bba3569276a38ea5ff22ed4b978b77b038b38a11f"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/visual/wooden_cabinet_base_vis.msh",
+    "file": "assets/8bcf37136156_wooden_cabinet_base_vis.msh",
+    "sha256": "8bcf371361562de9ac8ac2fe06db6b6b695dde3cbe50e86de5a6e272d21e1f9c"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/metal.png",
+    "file": "assets/93784216a66b_metal.png",
+    "sha256": "93784216a66b52be9c8ccc3732e50f511815291e32f34f97bd139ed7229061fa"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/visual/wooden_cabinet_top_handle_vis.msh",
+    "file": "assets/58924271007a_wooden_cabinet_top_handle_vis.msh",
+    "sha256": "58924271007a30a14eda7111e7eefd7be3f8b04a1d31bbf4964d7da419282df6"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/visual/wooden_cabinet_middle_vis.msh",
+    "file": "assets/580eead06792_wooden_cabinet_middle_vis.msh",
+    "sha256": "580eead06792affbd91c1b5c17e3d1c94082fcb247eb4812d1a8ac4c120253c5"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/visual/wooden_cabinet_middle_handle_vis.msh",
+    "file": "assets/1688f375dde7_wooden_cabinet_middle_handle_vis.msh",
+    "sha256": "1688f375dde79450d9e5cfcb5dc17a16c27018c9dbf74513577588d54e62e0a8"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/visual/wooden_cabinet_bottom_vis.msh",
+    "file": "assets/23181bdeb6ce_wooden_cabinet_bottom_vis.msh",
+    "sha256": "23181bdeb6ce44e3634318e6c946fa00f568eb25256b8546558775eda691700c"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/visual/wooden_cabinet_bottom_handle_vis.msh",
+    "file": "assets/a61587cbcebb_wooden_cabinet_bottom_handle_vis.msh",
+    "sha256": "a61587cbcebb8a8ad5dc0d8c60e6db4747a5a118397485a0a5eb5e171c2d397e"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link0.stl",
+    "file": "assets/dfc6d94330de_link0.stl",
+    "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link1.stl",
+    "file": "assets/d24e332dffcc_link1.stl",
+    "sha256": "d24e332dffccf260b91d05dde17c5998bb9559d37da8608a8ee5213d9661f603"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link2.stl",
+    "file": "assets/370f7605a0fa_link2.stl",
+    "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link3.stl",
+    "file": "assets/0a8d638b9349_link3.stl",
+    "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link4.stl",
+    "file": "assets/0180ebb5772e_link4.stl",
+    "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link5.stl",
+    "file": "assets/dd17e688c787_link5.stl",
+    "sha256": "dd17e688c7870e722283525879643d53a74c0024d328b0e14b034b54c8b6c31a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/meshes/link6.stl",
+    "file": "assets/20b768e99a0e_link6.stl",
+    "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_0.obj",
+    "file": "assets/6c4415add409_link0_vis_0.obj",
+    "sha256": "6c4415add409c161a92dc7cccbecf6819a3a92aba3b0cf043cd513b58aa23257"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_1.obj",
+    "file": "assets/ac248e0725c1_link0_vis_1.obj",
+    "sha256": "ac248e0725c1eb29a0dd6490fc8d349dc57c5c3f51f15752266d4cc55753e1ee"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_2.obj",
+    "file": "assets/e112cdf4c907_link0_vis_2.obj",
+    "sha256": "e112cdf4c9071ae6c277ae9c92b165060d02bc8b954da7df24e67aaf11deede0"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_3.obj",
+    "file": "assets/ba273f526f3b_link0_vis_3.obj",
+    "sha256": "ba273f526f3b3d4e8489ddd89813f5d109f0e289ca993550c9a06beca5a83416"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_4.obj",
+    "file": "assets/df932880c830_link0_vis_4.obj",
+    "sha256": "df932880c83025fdef4a8366926679c924adb395c3313aa445c151387c5a12b3"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_5.obj",
+    "file": "assets/ae616a8d1133_link0_vis_5.obj",
+    "sha256": "ae616a8d11339861af3b83d6bf1d0d1038c61984a7ddae5af93ffb96cc32a122"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_6.obj",
+    "file": "assets/d9b40045d90e_link0_vis_6.obj",
+    "sha256": "d9b40045d90e0202640437e66dc9b02c5c449b9169f97d70099dfc35a88f2eb4"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_7.obj",
+    "file": "assets/c61618cad139_link0_vis_7.obj",
+    "sha256": "c61618cad1396e6a134ba8b32ec754fc67bd576d411417142f1a36f4003c7017"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_8.obj",
+    "file": "assets/82b9aedf8ff5_link0_vis_8.obj",
+    "sha256": "82b9aedf8ff51ebde219529fa366c079311f5528203276cd1eedfcba90574d52"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_9.obj",
+    "file": "assets/00b9daacb7c1_link0_vis_9.obj",
+    "sha256": "00b9daacb7c18b0ab071b089515b9e87a8785abafb36cf63355e3b8afdce8022"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_10.obj",
+    "file": "assets/b4b1a66f689d_link0_vis_10.obj",
+    "sha256": "b4b1a66f689dededc8c45cc2fc01aa3bdf8f2cf689ee83eb3db0f9400af9883f"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_11.obj",
+    "file": "assets/3f22c5743662_link0_vis_11.obj",
+    "sha256": "3f22c57436629d8f1d06650f105a822cb3b85f071f3c268210561abf2812b809"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link1_vis/link1_vis.obj",
+    "file": "assets/912779814d93_link1_vis.obj",
+    "sha256": "912779814d93a7d2c6f0413f6eb5042291b08e11b3dae769019aaa0ddb64e23f"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link2_vis/link2_vis.obj",
+    "file": "assets/96c6ea002e2c_link2_vis.obj",
+    "sha256": "96c6ea002e2c6474ac1473014e3f0df1f90b7aa2beb5c6182671fda890a3cb74"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_0.obj",
+    "file": "assets/b2119dee4b4a_link3_vis_0.obj",
+    "sha256": "b2119dee4b4a5e3a5bdac57b7fa04d379da8af502860496946a90c1b904db590"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_1.obj",
+    "file": "assets/ebfed3850a69_link3_vis_1.obj",
+    "sha256": "ebfed3850a693ac1a1b97a418742ec98355f7008de1e14037cdbdbc75a0d5fb9"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_2.obj",
+    "file": "assets/81e20d3187dc_link3_vis_2.obj",
+    "sha256": "81e20d3187dcafcc4ce8bca69c74d6ad985491d263939a93b6aac8b478a4cc86"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_3.obj",
+    "file": "assets/53abcab5d93f_link3_vis_3.obj",
+    "sha256": "53abcab5d93f13797f34450929dfe8c0ddbcd72266130611487d10be23cd736a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_0.obj",
+    "file": "assets/591f8533b402_link4_vis_0.obj",
+    "sha256": "591f8533b4020ebbaafc4a4cb62c7e0988f204879dd1cbd30a78c3bc197f380b"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_1.obj",
+    "file": "assets/3c1a7e83814a_link4_vis_1.obj",
+    "sha256": "3c1a7e83814a54522b91dc069e2448b6f0ca10149869fd68713e97e9f1dd5d05"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_2.obj",
+    "file": "assets/931bdb58e44e_link4_vis_2.obj",
+    "sha256": "931bdb58e44e8b328842708e00ef80c0e8e48f47949804b7c8b10dc8e9d8dbf2"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_3.obj",
+    "file": "assets/dd8ab577710f_link4_vis_3.obj",
+    "sha256": "dd8ab577710fbe454ca463f0d69edf36f717d2868355288a76b77f586a384aa9"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_0.obj",
+    "file": "assets/65417fb042a3_link5_vis_0.obj",
+    "sha256": "65417fb042a34286b6aa5fee2e0a7ff60a567f1296738f985b666cd319fb3d7a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_1.obj",
+    "file": "assets/f61bc98778d9_link5_vis_1.obj",
+    "sha256": "f61bc98778d9e22a422ac2a339603d606b8e6af7727d8629a442cc04419a2789"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_2.obj",
+    "file": "assets/ebca16efc559_link5_vis_2.obj",
+    "sha256": "ebca16efc559c30fa812168764d0b4b353049965bdc6cbbf25708a945948b2b4"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_0.obj",
+    "file": "assets/e66366f5bdd2_link6_vis_0.obj",
+    "sha256": "e66366f5bdd2a04b75d17abd251019bf59b57f3f74dcfdbefa870c437121b790"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_1.obj",
+    "file": "assets/05fa8ccb4bc5_link6_vis_1.obj",
+    "sha256": "05fa8ccb4bc50585862c374a2c1e2a072c6422b6e3088404767d5bb7fc714500"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_2.obj",
+    "file": "assets/a7aaca55658b_link6_vis_2.obj",
+    "sha256": "a7aaca55658be11af36f2388a1c674d6ce09973dd8b9f87c30bf00bb245b55e8"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_3.obj",
+    "file": "assets/ad289bd24071_link6_vis_3.obj",
+    "sha256": "ad289bd24071568198d907b001ae659676637b6c868212ad1d49177a2352bb7b"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_4.obj",
+    "file": "assets/606af8cc5fe3_link6_vis_4.obj",
+    "sha256": "606af8cc5fe30b63a2a28c0c78b423c780ca3b73cc88356570a92145941ffde8"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_5.obj",
+    "file": "assets/06d573ce2e04_link6_vis_5.obj",
+    "sha256": "06d573ce2e042a4ffbf080e79ae1cdc84e3a63e4d1bf72272d81410789bb61d6"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_6.obj",
+    "file": "assets/4382b6e12dc5_link6_vis_6.obj",
+    "sha256": "4382b6e12dc5dbcc1ca3fdc595dd82e73e1dc4a6b8ceca545bfdd0338ca12d21"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_7.obj",
+    "file": "assets/2777f3311599_link6_vis_7.obj",
+    "sha256": "2777f33115993dec3af8eb6d614af6165ae2836ffd1ea4e41849ed32c5a60326"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_8.obj",
+    "file": "assets/aef37fabd21f_link6_vis_8.obj",
+    "sha256": "aef37fabd21f209461bdb9ed6873ebc3ded6807bb01ec88cf1a002499ae629d2"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_9.obj",
+    "file": "assets/c1a724681906_link6_vis_9.obj",
+    "sha256": "c1a7246819060a248d61291ae3a9a629f7e11d866090f32729e6e434eda7cefd"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_10.obj",
+    "file": "assets/a846ef010d10_link6_vis_10.obj",
+    "sha256": "a846ef010d109e6e66bfd67f995263c4cef5e2e0a56560c3ce6831e0abc8c07b"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_11.obj",
+    "file": "assets/ffd2103606b3_link6_vis_11.obj",
+    "sha256": "ffd2103606b3288c98c3c3f29cccb3e202dc12d92d58225e4fbf5ef023a8c28f"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_12.obj",
+    "file": "assets/bc34f87c7005_link6_vis_12.obj",
+    "sha256": "bc34f87c700531402a64cde7f7f9f25c4f5351ce6ec96f3b078e75a55b70bd42"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_13.obj",
+    "file": "assets/a476a77077ee_link6_vis_13.obj",
+    "sha256": "a476a77077eeec8bdb0db07163dd20f8213e2106c6d88ac554346293434bd479"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_14.obj",
+    "file": "assets/289cbb1e35b0_link6_vis_14.obj",
+    "sha256": "289cbb1e35b09f158dcaf7025d815d76f935e2d5ca956bb03d25c5f10748af51"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_15.obj",
+    "file": "assets/f66985ec70db_link6_vis_15.obj",
+    "sha256": "f66985ec70db62eec18669848e53c1509ac4e68d6b97a58874fedc180c1cd85c"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_16.obj",
+    "file": "assets/45af20fc7885_link6_vis_16.obj",
+    "sha256": "45af20fc788566fdc76053167264685792f20f22c683dfd0cc382d8c8bbb640a"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_0.obj",
+    "file": "assets/2d35397b9d92_link7_vis_0.obj",
+    "sha256": "2d35397b9d9289e3cfaa9de5cf689185b5d3b0bba7b204efffbc8443ea9c615d"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_1.obj",
+    "file": "assets/32ca565d7e39_link7_vis_1.obj",
+    "sha256": "32ca565d7e3923a9b10a536043845d28911756de976f51c84e426aea3cc719ab"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_2.obj",
+    "file": "assets/da959a052900_link7_vis_2.obj",
+    "sha256": "da959a052900a8d03914b03bf0cd79662a49c2462e1737cc177591be33be5951"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_3.obj",
+    "file": "assets/6af511591755_link7_vis_3.obj",
+    "sha256": "6af51159175526f823c37a59fc22e78ebad90809662d30e154da8cbabf355bd2"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_4.obj",
+    "file": "assets/b72d69f2da72_link7_vis_4.obj",
+    "sha256": "b72d69f2da72512b48c0c418a7169b023d5bcddb12e894fe97bf8eeee57e5090"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_5.obj",
+    "file": "assets/d91d2892366a_link7_vis_5.obj",
+    "sha256": "d91d2892366a36f82f5bfc7e0fe60b360faf5ace94f8ba1ef38b15d6d9c4ffac"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_6.obj",
+    "file": "assets/6f8e94925a34_link7_vis_6.obj",
+    "sha256": "6f8e94925a34c5e0fecae66c11460d7c4ff70dcf448a5da6de14e1badf0e71da"
+  },
+  {
+    "source": "robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_7.obj",
+    "file": "assets/36957666d65f_link7_vis_7.obj",
+    "sha256": "36957666d65f3bee84661c5d8276711b4958aae10c9a5192c0fdfd5a8b7f7770"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/hand.stl",
+    "file": "assets/94493e94f30f_hand.stl",
+    "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/hand_vis.stl",
+    "file": "assets/fdeb1a924b8d_hand_vis.stl",
+    "sha256": "fdeb1a924b8d0f1f997f47d6d8af102c7290a1d5144145efdc39501dc13f0fa1"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/finger.stl",
+    "file": "assets/2d07a740392f_finger.stl",
+    "sha256": "2d07a740392f3b9b0816f65d64fff9927d3d57c897870fc4b6ff9c56fff3a0c8"
+  },
+  {
+    "source": "robosuite/models/assets/grippers/meshes/panda_gripper/finger_vis.stl",
+    "file": "assets/e49613148a74_finger_vis.stl",
+    "sha256": "e49613148a74f1ba9b5793813078e5becf15833e0296073dc1c523508be35ae4"
+  },
+  {
+    "source": "LIBERO/libero/libero/assets/articulated_objects/white_cabinet/metal.png",
+    "file": "assets/93784216a66b_metal.png",
+    "sha256": "93784216a66b52be9c8ccc3732e50f511815291e32f34f97bd139ed7229061fa"
+  }
+]

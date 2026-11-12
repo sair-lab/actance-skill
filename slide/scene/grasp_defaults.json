@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "note": "2026-09-24: pad midpoint 5 cm in front of the handle centre along the opening axis, centred on the bar; fingers close perpendicular to the bar, approach along -opening axis. Previous ghost kept in grasp_defaults_v2_backup_2026-09-24.json.",
+  "shared": {
+    "eef_offset_handle_m": [
+      0.046400000000000004,
+      0.0,
+      0.0
+    ],
+    "eef_rotation_handle": [
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "pad_midpoint_offset_handle_m": [
+      0.05,
+      0.0,
+      0.0
+    ]
+  }
+}

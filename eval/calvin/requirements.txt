@@ -1,0 +1,3 @@
+# Converter of the CALVIN scene to MuJoCo (slide/sim/calvin/build_calvin_mjcf.py), on top of the training environment.
+coacd==1.0.14
+trimesh==5.1.0
