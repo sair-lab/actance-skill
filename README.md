@@ -101,6 +101,7 @@ git clone https://github.com/vlc-robot/robot-3dlotus.git && git -C robot-3dlotus
 git clone https://github.com/cshizhe/PyRep.git && git -C PyRep checkout 7962b0e
 git clone https://github.com/rjgpinel/RLBench.git && git -C RLBench checkout ebdc339
 conda create -y -n gembench python=3.10 && conda activate gembench
+conda install -y -c conda-forge xorg-xserver-xvfb   # virtual display for CoppeliaSim
 pip install torch==2.3.0 --index-url https://download.pytorch.org/whl/cpu
 pip install numpy==1.26.4 scipy==1.14.1 einops==0.8.0 Pillow==10.4.0 tqdm==4.66.4
 pip install --no-deps -e robot-3dlotus
@@ -117,7 +118,7 @@ GEMBENCH_MICROSTEPS=$PWD/third_party/gembench/test_dataset/microsteps/seed300 \
     bash hinge/gembench_export/export_all.sh
 ```
 
-Without `$DISPLAY`, the export runs CoppeliaSim under `xvfb-run`. Then, in the main environment (about 10 s):
+Then, in the main environment (about 10 s):
 
 ```bash
 cd hinge/gembench_eval
