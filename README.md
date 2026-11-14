@@ -144,12 +144,13 @@ bash tools/train_slide.sh slide         # training objects, DAgger, then PPO in 
 
 | | hinge-rotation | sliding |
 |---|---|---|
-| PPO environments | 32,768 | 32,768 |
+| PPO environments | 32,768 | 12,288 |
 | PPO iterations | 10,000 | 10,000 + 3,000 |
 
-Training runs on one GPU or on several (`GPUS=0,1`); the environments are split over them. With less GPU memory,
-lower the number of environments (`NUM_ENVS=16384`). Each iteration then collects less data, so more iterations may
-be needed (`TARGET` for hinge-rotation; `ITERATIONS` and `FINE_TUNE` for the two stages of sliding); train until convergence.
+Training runs on one GPU or on several (`GPUS=0,1`); the environments are split over them. The sliding defaults fit
+one 16 GB GPU and 32 GB of memory (the released checkpoint used 32,768 environments on two GPUs). For hinge-rotation
+with less GPU memory, lower the number of environments (`NUM_ENVS=16384`) and train for more iterations (`TARGET`)
+until convergence.
 
 ## Equivalence tests
 

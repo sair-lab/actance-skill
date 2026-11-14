@@ -88,6 +88,9 @@ def main():
     p.add_argument("--collision-weight", type=float, default=0.05)
     p.add_argument("--poke-weight", type=float, default=10.0)
     p.add_argument("--speed-weight", type=float, default=0.0)
+    p.add_argument("--success-requires-grasp", action="store_true",
+                   help="Without --release: success (which ends the episode) also needs the handle held at that step "
+                        "(slide_env success_requires_grasp), so pushing the mechanism onto the goal does not count")
     p.add_argument("--release", action="store_true",
                    help="Success needs the gripper released after reaching the goal (slide_env release_required)")
     p.add_argument("--release-bonus", type=float, default=0.0, help="One-time reward at a released success")
@@ -190,7 +193,8 @@ def main():
                 "residual_action": False, "hidden_dims": list(hidden), "actor_state_dict": actor.state_dict(),
                 "iteration": iteration, "evaluation": report, "algorithm": manifest["algorithm"]}
 
-    task_kw = dict(action_jerk_scale=args.jerk_scale, release_required=args.release, release_bonus=args.release_bonus)
+    task_kw = dict(action_jerk_scale=args.jerk_scale, release_required=args.release, release_bonus=args.release_bonus,
+                   success_requires_grasp=args.success_requires_grasp)
     env = SlidePropEnv(SlideEnvCfg(num_envs=local_envs, seed=args.seed + start_iteration + 100003 * rank, **task_kw),
                        pool, train_ids=train_ids,
                        no_hold_weight=args.no_hold_weight, collision_weight=args.collision_weight,

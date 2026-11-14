@@ -18,7 +18,8 @@ Observation slide57 (SI units):
   56 push-to-the-end flag (1: s* is an end stop; drive into it)
 Push-to-the-end episodes: success = s within press_tolerance_m of the stop (any step, no settling); teacher and dense
 reward drive towards press_beyond_m past the stop (goal()), so they keep pushing into it. Other episodes: the
-settling rule (|s* - s| <= min(5 mm, 20 % of the move), |ds/dt| < 1 cm/s for 5 steps).
+settling rule (|s* - s| <= min(5 mm, 20 % of the move), |ds/dt| < 1 cm/s for 5 steps). With
+SlideEnvCfg.success_requires_grasp (no release) either rule counts only while the hand holds the handle.
 
 Reward: a nonpositive dense cost (target error, handle distance, speed along the axis against the trapezoidal speed
 envelope, perpendicular hand motion, end-point speed, action rate and jerk, joint speeds, elapsed time; weights in
@@ -160,6 +161,9 @@ class SlideEnvCfg:
     # latch drops if it drifts more than release_drift_m away. release_bonus is paid once at success.
     release_required: bool = False
     release_bonus: float = 0.0
+    # without the release: success also needs the handle held (both pads on it, gripper commanded closed) at that step,
+    # so pushing the mechanism onto the goal with an open hand does not end the episode
+    success_requires_grasp: bool = False
     release_tolerance_m: float = 0.005
     release_drift_m: float = 0.01
 
@@ -482,7 +486,7 @@ class SlidePropEnv:
             self.goal_reached.copy_((self.goal_reached | (reached & holding & still)) & (err <= cfg.release_drift_m))
             success = self.goal_reached & released & (err <= cfg.release_tolerance_m) & still
         else:
-            success = reached
+            success = reached & holding if cfg.success_requires_grasp else reached
         time_outs = self.episode_length_buf >= self.max_episode_length
         broken = ~(torch.isfinite(self.batch.sim.data.qpos).all(-1) & torch.isfinite(self.batch.sim.data.qvel).all(-1)
                    & torch.isfinite(reward))
