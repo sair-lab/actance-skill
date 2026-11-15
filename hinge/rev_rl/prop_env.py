@@ -202,6 +202,8 @@ class PropHingeEnv:
                  approach_cmd_prob: float = 1.0, push_prob: float = 0.0, physics_only: bool = True,
                  action_jerk_scale: float | None = None, collision_weight: float = 0.0, poke_weight: float = 0.0,
                  speed_weight: float = 0.0, center_weight: float = 0.0, near_handle_slope: float = 2.0, nconmax: int = 64, njmax: int = 384,
+                 no_hold_weight: float = 0.0, torque_weight: float = 0.0, torque_free_nm: float = 1.0,
+                 torque_scale_nm: float = 3.0,
                  fused_control_graph: bool = True, actance_dr: bool = False,
                  init_q=None, press_obs: bool = False, press_instances=None, press_prob: float = 0.0,
                  ee_mode: bool = False, ee_actions: bool | None = None, norm_q: bool | None = None,
@@ -274,6 +276,12 @@ class PropHingeEnv:
         self.collision_weight, self.poke_weight, self.speed_weight = collision_weight, poke_weight, speed_weight
         self.center_weight = center_weight
         self.near_handle_slope = near_handle_slope
+        # no-hold: the object turns while the hand does not hold the handle (both pads on it): no_hold_weight x the arc
+        # length at the handle per cm; torque: the robot's torque on the object perpendicular to the hinge axis (about
+        # the axis point closest to the handle; the torque about the axis turns the object, the rest loads the hinge)
+        # beyond torque_free_nm: torque_weight x min(((tau_perp - torque_free_nm) / torque_scale_nm)^2, 4)
+        self.no_hold_weight, self.torque_weight = no_hold_weight, torque_weight
+        self.torque_free_nm, self.torque_scale_nm = torque_free_nm, torque_scale_nm
         self.radius, self.theta_max = b.w_radius, b.w_theta_max
         self._all_ids = torch.arange(n, device=dev)
         self._rng = torch.Generator(device=dev).manual_seed(seed + 17)
@@ -315,6 +323,7 @@ class PropHingeEnv:
         self.friction = torch.zeros(n, device=dev)
         self.mass = torch.zeros(n, device=dev)
         self._previous_tcp = torch.zeros((n, 3), device=dev)
+        self._previous_theta = torch.zeros(n, device=dev)
         self.tcp_velocity = torch.zeros((n, 3), device=dev)
         self.episode_config_id = torch.full((n,), -1, dtype=torch.long, device=dev)
         self._frontier = None                                 # learnability curriculum (set_frontier), off by default
@@ -718,6 +727,7 @@ class PropHingeEnv:
             self._sample_actance_dr(ids)
         st = self.state()
         self._previous_tcp[ids] = st["tcp"][ids]
+        self._previous_theta[ids] = st["theta"][ids]
         self.tcp_velocity[ids] = 0.0
         if self.push_prob > 0 and "q_push" in self._table:  # push episodes: the teacher's push-door plan
             g = self._inst_offset[self.instance_index[ids]] + local
@@ -838,12 +848,23 @@ class PropHingeEnv:
         center_cost = torch.where(holding & live, ((along - 0.01).clamp_min(0) / 0.01).square().clamp(max=4.0), zero)
         if self.center_weight > 0:
             reward = reward - self.center_weight * center_cost
+        if self.no_hold_weight > 0:
+            no_hold = torch.where(holding, zero, self.radius * (st["theta"] - self._previous_theta).abs() / 0.01)
+            reward = reward - self.no_hold_weight * no_hold
+        if self.torque_weight > 0 and self.ee is not None:
+            omega = st["omega"]
+            point = st["anchor"] + ((st["handle"] - st["anchor"]) * omega).sum(-1, keepdim=True) * omega
+            _, torque = self.ee.prop_wrench(point)
+            tau_perp = torch.linalg.vector_norm(torque - (torque * omega).sum(-1, keepdim=True) * omega, dim=-1)
+            torque_cost = ((tau_perp - self.torque_free_nm).clamp_min(0) / self.torque_scale_nm).square().clamp(max=4.0)
+            reward = reward - self.torque_weight * torque_cost
         # a diverged world ends with a large one-off penalty (as a reward of 0 plus termination it was as good as a
         # success, and PPO learnt to blow the physics up on procedural props); finite blow-ups are floored
         reward = torch.where(broken, torch.full_like(reward, -BROKEN_PENALTY), reward.clamp(min=REWARD_FLOOR))
         self.previous_last_actions.copy_(self.last_actions)
         self.last_actions.copy_(actions)
         self._previous_tcp.copy_(st["tcp"])
+        self._previous_theta.copy_(st["theta"])
         extras = {"time_outs": time_outs, "success": success, "config_id": self.episode_config_id.clone(), "broken": broken,
                   "collision": collision, "poke": poke, "collision_cost": collision_cost, "poke_cost": poke_cost,
                   "speed_cost": speed_cost, "center_cost": center_cost, "grip_offset": torch.where(holding & live, along, zero),

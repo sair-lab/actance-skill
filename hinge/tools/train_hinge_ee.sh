@@ -18,8 +18,8 @@ CUDA_VISIBLE_DEVICES=${GPUS%%,*} PYTHONUNBUFFERED=1 $PY -u -m rev_rl.train_dagge
 d=$(ls -d logs/dagger/*_${NAME}_dagger | tail -1)
 [ -f "$d/actor_best.pt" ] || { echo "no DAgger best in $d"; exit 1; }
 cp "$d/actor_best.pt" artifacts/states/${NAME}_dagger_best.pt
-# --- 2. PPO (checkpoints/hinge.pt: 1 x RTX 6000 Ada, ~4.5 s / iteration)
-B="--arm-std 0.03 --prop-pool $POOL --press --press-prob 0.5 --push-prob 0.5 --worlds-per-instance $NUM_ENVS --holdout 4096 --minibatches 32 --collision-weight 0.05 --poke-weight 10 --speed-weight 0 --actance-dr --ppo-configs planned --frontier-frac 0.5"
+# --- 2. PPO (checkpoints/hinge.pt: 1 x RTX 6000 Ada 48 GB, ~4.5 s / iteration; NUM_ENVS=16384 fits one 16 GB GPU)
+B="--arm-std 0.03 --prop-pool $POOL --press --press-prob 0.5 --push-prob 0.5 --worlds-per-instance $NUM_ENVS --holdout 4096 --minibatches 32 --collision-weight 0.05 --poke-weight 10 --speed-weight 0 --no-hold-weight 0 --torque-weight 0 --actance-dr --ppo-configs planned --frontier-frac 0.5"
 tmux new-session -d -s ${NAME}-ppo "cd $(pwd) && GPUS=$GPUS PORT=30700 PYTHONUNBUFFERED=1 bash tools/run_ppo_multi.sh --checkpoint artifacts/states/${NAME}_dagger_best.pt --iterations $TARGET $B --run-name ${NAME}_ppo >> logs/train/${NAME}_ppo.log 2>&1"
 sleep 5
 tmux new-session -d -s ${NAME}-wd "cd $(pwd) && bash tools/ppo_watchdog.sh ${NAME}-ppo $GPUS 30720 logs/train/${NAME}_ppo.log ${NAME}_ppo $TARGET -- $B"

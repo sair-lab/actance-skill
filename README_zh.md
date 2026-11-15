@@ -135,7 +135,7 @@ bash tools/make_pool.sh                 # 训练物体
 bash tools/train_hinge_ee.sh hinge      # DAgger，然后 PPO
 
 cd ../slide
-bash tools/train_slide.sh slide         # 训练物体、DAgger，然后两阶段 PPO
+GPUS=0,1 bash tools/train_slide.sh slide   # 训练物体、DAgger，然后两阶段 PPO
 ```
 
 | | hinge-rotation | sliding |
@@ -143,9 +143,7 @@ bash tools/train_slide.sh slide         # 训练物体、DAgger，然后两阶�
 | PPO 环境数 | 32,768 | 32,768 |
 | PPO 迭代次数 | 10,000 | 10,000 + 3,000 |
 
-训练可以用单卡，也可以用多卡（`GPUS=0,1`），环境会平均分到各张卡上。显存不够时，可以减少环境数（`NUM_ENVS=16384`）。
-这样每次迭代采集的数据变少，可能需要更多迭代（hinge-rotation 用 `TARGET`；sliding 的两个阶段用 `ITERATIONS` 和
-`FINE_TUNE`），训练到收敛为止。
+显存不够时可以减少环境数（一张 16 GB 显卡：hinge-rotation 用 `NUM_ENVS=16384`，sliding 用 `NUM_ENVS=12288`），效果会略差。
 
 ## 等价性测试
 

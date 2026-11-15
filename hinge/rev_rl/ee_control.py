@@ -105,6 +105,28 @@ class EEExecutor:
         null = (velocity * self.null_vector(jac)).sum(-1, keepdim=True) / V_NULL
         return torch.cat((twist, null), -1).clamp(-1, 1)
 
+    # ------------------------------------------------------------------ robot wrench on the object
+    @torch.no_grad()
+    def prop_wrench(self, point: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """(n, 3) net force (world frame, N) the robot applies to the object over all robot-object contacts and (n, 3)
+        its torque (N m) about point (n, 3)."""
+        env, b = self.env, self.env.batch
+        self._mjw.contact_force(b.sim.wp_model, b.sim.wp_data, self._ids, True, self._force)
+        f = self._wpmod.to_torch(self._force)[:, :3]
+        pos = self._wpmod.to_torch(b.sim.wp_data.contact.pos)
+        active, world, g0, g1 = env._contacts()
+        r0, r1 = env._robot_geoms[g0], env._robot_geoms[g1]
+        other = torch.where(r0, g1, g0)
+        obj = active & (r0 ^ r1) & (b.geom_instance[other] >= 0)
+        # MuJoCo's contact force acts on geom 2 (along the normal from geom 1 to geom 2)
+        fw = f * (torch.where(r0, 1.0, -1.0) * obj.float())[:, None]
+        zero = torch.zeros((env.num_envs, 3), device=self.device)
+        force = zero.index_add(0, world, fw)
+        torque = zero.index_add(0, world, torch.linalg.cross(pos - point[world], fw))
+        # a diverged world's contacts carry non-finite forces
+        return (torch.nan_to_num(force, nan=0.0, posinf=0.0, neginf=0.0),
+                torch.nan_to_num(torque, nan=0.0, posinf=0.0, neginf=0.0))
+
     # ------------------------------------------------------------------ finger pressure
     @torch.no_grad()
     def pad_forces(self) -> torch.Tensor:

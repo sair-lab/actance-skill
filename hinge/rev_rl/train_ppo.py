@@ -90,6 +90,12 @@ def main():
     p.add_argument("--collision-weight", type=float, default=0.0)
     p.add_argument("--poke-weight", type=float, default=10.0)
     p.add_argument("--speed-weight", type=float, default=1.0)
+    p.add_argument("--no-hold-weight", type=float, default=0.0,
+                   help="Cost per cm of arc the object turns while the hand does not hold the handle")
+    p.add_argument("--torque-weight", type=float, default=0.0,
+                   help="Weight of the cost of the robot's torque on the object perpendicular to the hinge axis")
+    p.add_argument("--torque-free-nm", type=float, default=1.0)
+    p.add_argument("--torque-scale-nm", type=float, default=3.0)
     p.add_argument("--near-handle-slope", type=float, default=2.0)
     p.add_argument("--eval-every", type=int, default=250)
     p.add_argument("--seed", type=int, default=42)
@@ -238,7 +244,9 @@ def main():
     env = make_env(pools, {k: local_worlds for k in instances}, args.seed + start_iteration + 100003 * rank,
                    {k: pools[k][train_key] for k in instances}, action_jerk_scale=args.jerk_scale,
                    collision_weight=args.collision_weight, poke_weight=args.poke_weight, speed_weight=args.speed_weight,
-                   center_weight=args.center_weight, near_handle_slope=args.near_handle_slope, nconmax=args.nconmax, actance_dr=args.actance_dr, init_q=init_q,
+                   center_weight=args.center_weight, near_handle_slope=args.near_handle_slope,
+                   no_hold_weight=args.no_hold_weight, torque_weight=args.torque_weight,
+                   torque_free_nm=args.torque_free_nm, torque_scale_nm=args.torque_scale_nm, nconmax=args.nconmax, actance_dr=args.actance_dr, init_q=init_q,
                    **press_kw, press_prob=args.press_prob)
     # held-out evaluation always on the true observation (DR off), as the external evaluation (rank 0 only)
     holdout_all = {k: pools[k]["holdout_all"] for k in instances}

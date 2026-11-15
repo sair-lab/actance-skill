@@ -15,8 +15,8 @@
 # The skill ends at the goal and does not let go: the evaluation tools release the handle and back the hand off with
 # --terminate (tools/actance_release.py). The released checkpoint is the last one of stage 2 (iteration 13,000).
 #
-# usage (from slide/):  [GPUS=0,1] [NUM_ENVS=12288] bash tools/train_slide.sh <run-name>
-# NUM_ENVS (default 12288, which fits one 16 GB GPU; the released checkpoint used 2 x 16384 on two 24 GB GPUs) is split
+# usage (from slide/):  [GPUS=0,1] [NUM_ENVS=32768] bash tools/train_slide.sh <run-name>
+# NUM_ENVS (default 32768, as the released checkpoint on two 24 GB GPUs with GPUS=0,1; 12288 fits one 16 GB GPU) is split
 # over the GPUs in GPUS (default 0). MINIBATCHES (default 8) is per GPU, so the number of PPO updates per iteration does
 # not shrink with NUM_ENVS. DAGGER_ENVS (default 4096) collection worlds for DAgger, whose aggregate lives in host
 # memory (4096 fits 32 GB).
@@ -25,7 +25,7 @@
 # goal, +10 once released, gripper exploration std 0.3 near the goal, ITERATIONS default 25,000, no stage 2).
 set -uo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
-NAME=${1:-slide}; GPUS=${GPUS:-0}; NUM_ENVS=${NUM_ENVS:-12288}; MINIBATCHES=${MINIBATCHES:-8}; DAGGER_ENVS=${DAGGER_ENVS:-4096}
+NAME=${1:-slide}; GPUS=${GPUS:-0}; NUM_ENVS=${NUM_ENVS:-32768}; MINIBATCHES=${MINIBATCHES:-8}; DAGGER_ENVS=${DAGGER_ENVS:-4096}
 PORT=${PORT:-29561}; RELEASE=${RELEASE:-0}; FINE_TUNE=${FINE_TUNE:-3000}
 if [ "$RELEASE" = 1 ]; then
   ITERATIONS=${ITERATIONS:-25000}; FINE_TUNE=0
