@@ -9,7 +9,8 @@
 #   eval   CPU evaluations of both checkouts (tests/run_eval.py; GemBench 12 tasks x 20, LIBERO 10 initial states, the
 #          20-degree frame sweep, CALVIN 10 starts), compared with tests/compare_eval.py: identical episodes, and the
 #          expected values of these two checkpoints (the evaluations use the scripted release, --terminate, so the
-#          reference commit must have it: f9e0f50 or later)
+#          reference commit must have it: f9e0f50 or later; for GemBench it must also simulate gravity and the RLBench
+#          joint settings of hinge/gembench_eval/gembench_eval.py)
 #   train  small GPU runs of every training stage (tests/run_train.sh): the old checkout twice (run-to-run
 #          determinism), then the new one, compared with tests/compare_train.py
 #   build  CALVIN scene conversion (tests/check_calvin_build.sh) and GemBench object rebuild (tests/check_gembench_export.sh)

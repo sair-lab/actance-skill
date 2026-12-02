@@ -1,7 +1,7 @@
 """Zero-shot GemBench evaluation of the hinge-rotation skill (an end-effector actor trained on procedural props,
 e.g. checkpoints/hinge.pt) with the harness gembench_eval.py next to this file (GemBench hinged tasks
-x 20 GemBench episodes, same scenes, starts, theta* rule, RLBench JointCondition success, GemBench q0 start,
-ground-truth actance).
+x 20 GemBench episodes, same scenes, starts, RLBench joint settings and door lock, gravity, theta* rule, RLBench
+JointCondition success, GemBench q0 start, ground-truth actance).
 
   <training venv python> ee_gembench_eval.py --checkpoint <actor.pt> --out-dir <dir> [--press-rule] [--tasks a,b]
       [--video]

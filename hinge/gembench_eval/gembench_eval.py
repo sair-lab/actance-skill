@@ -1,6 +1,7 @@
 """GemBench hinged-task harness: the hinge-rotation skill on GemBench's hinged tasks (20 GemBench episodes each) in
-plain (CPU) MuJoCo, with the policy's training robot and controller (LIBERO Panda, JOINT_POSITION PD kp 50, zero
-gravity, 10 ms x 5 substeps, 20 Hz) and its end-effector action executor. Used by ee_gembench_eval.py.
+plain (CPU) MuJoCo, with the policy's training robot and controller (LIBERO Panda, JOINT_POSITION PD kp 50,
+10 ms x 5 substeps, 20 Hz) and its end-effector action executor, under gravity (9.81 m/s^2; training uses none).
+Used by ee_gembench_eval.py.
 
 Per task and episode (assets/gembench/objects/<task>/<task>.json = GemBench seed300 test episodes):
 - object: the instance MJCF of that object model (sim/hinge_batch.py INSTANCES); the episode's task-root pose
@@ -13,7 +14,13 @@ Per task and episode (assets/gembench/objects/<task>/<task>.json = GemBench seed
   value, checked every control step, success as soon as it holds; 400 steps (20 s) max;
 - command theta*: opening tasks theta_init + threshold + 5 deg (clipped to theta_max); closing tasks
   theta_init - threshold - 5 deg (floored at 0);
-- physics: nominal MJCF hinge friction and moving-part mass (no randomisation);
+- object joints as in the task's RLBench (CoppeliaSim) scene, read from export/<task>_ep0/scene.json:
+  range = the joint interval; motor off -> free joint; motor on with target velocity 0 and maximum force F ->
+  Coulomb friction F; motor locked at zero velocity -> rigidly locked (joint equality) until the task unlocks it
+  (open_door / open_door2: the door opens only after its lever handle has turned more than 25 deg, as in RLBench's
+  OpenDoor task), then friction F; motor in position control (the door's lever handle) -> torque-limited position
+  servo to its start angle (maximum torque F); the lever handle is a joint, not welded as in training;
+  moving-part mass from the MJCF (no randomisation);
 - actance: ground truth.
 The policy's observation (the training environment's, rev_rl/prop_env.py): arm q in joint-limit units
 2 (q - low) / (high - low) - 1 (low / high = the joint limits -+ 0.035 rad), previous action = the policy's own
@@ -47,6 +54,13 @@ sys.path.insert(0, str(HINGE))
 from sim.hinge_batch import INSTANCES, hinge_unit_spec, object_geometry  # noqa: E402  (incl. the door2 collision fix)
 
 CONFIG = json.loads((HINGE / "scene/config.json").read_text())
+GRAVITY = [0.0, 0.0, -9.81]
+for _info in INSTANCES.values():       # evaluation only: the door's lever handle keeps its joint (welded in training)
+    _info.pop("weld", None)
+# RLBench task logic: task -> (locked joint, joint that unlocks it, angle it must turn)
+UNLOCK = {"open_door": ("door_frame_joint", "door_handle_joint", math.radians(25.0)),
+          "open_door2": ("door_frame_joint", "door_handle_joint", math.radians(25.0))}
+SERVO_KP, SERVO_KV = 5.0, 0.2          # position servo of a joint in position control (the door's lever handle)
 HOME9 = json.loads((HINGE / "scene/layout.json").read_text())["wooden_cabinet"]["home_qpos"][:9]
 GEMBENCH_Q0 = [0.0, 0.175, 0.0, -0.873, 0.0, 1.222, 0.785]   # = rev_rl/prop_env.GEMBENCH_Q0 (start arm pose)
 START9 = GEMBENCH_Q0 + list(HOME9[7:9])                        # start pose; HOME9 stays the action origin
@@ -135,14 +149,36 @@ def joint_step(action, jac, q, low, high, lead_time):
     return step * min(1.0, JOINT_STEP_MAX / peak)
 
 
+def task_joints(task):
+    """The object joints of the task's RLBench scene (name -> scene.json record)."""
+    scene = json.loads((EXPORT / f"{task}_ep0" / "scene.json").read_text())
+    return {j["name"]: j for j in scene["joints"] if not j["name"].startswith("Panda")}
+
+
 class Episode:
-    def __init__(self, instance, policy, video=False):
+    def __init__(self, instance, policy, video=False, task=None):
         """policy: the actor (ee_gembench_eval.EEPolicy); its .pads / .pad_encoding tell the observation whether it
-        includes the finger-pad forces."""
+        includes the finger-pad forces. task: the GemBench task whose RLBench joint settings apply (default: the
+        instance's own MJCF task)."""
+        self.task = task or INSTANCES[instance]["xml"]
+        joints = task_joints(self.task)
         spec = hinge_unit_spec(instance)
+        for name, j in joints.items():
+            try:
+                spec.joint("obj/" + name)
+            except Exception:
+                continue
+            if j["motor_enabled"] and j["locked_at_zero_velocity"] and abs(j["target_velocity"]) < 1e-6:
+                spec.add_equality(type=mujoco.mjtEq.mjEQ_JOINT, name="lock/" + name, name1="obj/" + name,
+                                  objtype=mujoco.mjtObj.mjOBJ_JOINT)
+            if j["motor_enabled"] and j["control_loop_enabled"]:
+                a = spec.add_actuator(name="servo/" + name, target="obj/" + name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
+                a.set_to_position(kp=SERVO_KP, kv=SERVO_KV)
+                a.forcelimited = 1
+                a.forcerange = [-j["max_force"], j["max_force"]]
         ph = CONFIG["physics"]
         spec.option.timestep = DT
-        spec.option.gravity = ph["gravity"]
+        spec.option.gravity = GRAVITY
         spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
         spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
         spec.option.impratio = ph["impratio"]
@@ -181,10 +217,27 @@ class Episode:
         self.lead_time = KD / KP
         self.jacp, self.jacr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
         self._f6 = np.zeros(6)
+        self.rl = {}                       # RLBench joint settings, applied after compiling
+        for name, j in joints.items():
+            jid = nid(mujoco.mjtObj.mjOBJ_JOINT, "obj/" + name)
+            if jid < 0:
+                continue
+            m.jnt_range[jid] = j["interval"]
+            m.jnt_limited[jid] = 1
+            dof = int(m.jnt_dofadr[jid])
+            free = (not j["motor_enabled"]) or abs(j["target_velocity"]) > 1e-6 or j["control_loop_enabled"]
+            m.dof_frictionloss[dof] = 0.0 if free else j["max_force"]
+            self.rl[name] = dict(qadr=int(m.jnt_qposadr[jid]), dof=dof, F=j["max_force"],
+                                 eq=nid(mujoco.mjtObj.mjOBJ_EQUALITY, "lock/" + name),
+                                 act=nid(mujoco.mjtObj.mjOBJ_ACTUATOR, "servo/" + name))
+        self.unlock = UNLOCK.get(self.task)
+        self.unlock_step = None
 
     # ---------------------------------------------------------------- reset
     def reset(self, root_in_base, q_start, target_theta):
         m, d = self.m, self.d
+        if self.unlock:                    # locked again: no friction until unlocked
+            m.dof_frictionloss[self.rl[self.unlock[0]]["dof"]] = 0.0
         mujoco.mj_resetData(m, d)
         mujoco.mj_forward(m, d)
         base = d.xpos[self.base].copy()
@@ -207,7 +260,18 @@ class Episode:
         self.tcp_vel = np.zeros(3)
         self.frames = []
         self.last_action = np.zeros(8)
-        return self.obs()
+        obs = self.obs()
+        for r in self.rl.values():         # locks hold, and the servo holds, the start angle
+            if r["eq"] >= 0:
+                m.eq_data[r["eq"], :] = 0
+                m.eq_data[r["eq"], 0] = d.qpos[r["qadr"]]
+                d.eq_active[r["eq"]] = 1
+            if r["act"] >= 0:
+                d.ctrl[r["act"]] = d.qpos[r["qadr"]]
+        self.q0 = {n: float(d.qpos[r["qadr"]]) for n, r in self.rl.items()}
+        self.nstep, self.unlock_step = 0, None
+        mujoco.mj_forward(m, d)
+        return obs
 
     # ---------------------------------------------------------------- geometry / observation
     def tcp(self):
@@ -294,6 +358,14 @@ class Episode:
             d.ctrl[7:9] = np.clip(self.g_bias + self.g_weight * self.gstate, self.c_lo[7:9], self.c_hi[7:9])
             mujoco.mj_step(m, d)
         mujoco.mj_forward(m, d)
+        self.nstep += 1
+        if self.unlock and self.unlock_step is None:
+            locked, key, angle = self.unlock
+            r = self.rl[locked]
+            if abs(d.qpos[self.rl[key]["qadr"]] - self.q0[key]) > angle:
+                d.eq_active[r["eq"]] = 0
+                m.dof_frictionloss[r["dof"]] = r["F"]     # unlocked: its zero-velocity motor of force F remains
+                self.unlock_step = self.nstep
         tcp = self.tcp()
         self.tcp_vel = (tcp - self.prev_tcp) / (DT * DECIMATION)
         self.prev_tcp = tcp
@@ -328,7 +400,7 @@ def run_task(task, policy, video, n_eps, press_rule=False, video_dir=HERE, video
     group, inst, direction = TASKS[task]
     meta = json.loads((OBJECTS / task / f"{task}.json").read_text())
     T_inst = instance_in_task_root(task, inst)
-    env = Episode(inst, policy, video=video)
+    env = Episode(inst, policy, video=video, task=task)
     sj, thr = meta["success"]["joint"], meta["success"]["threshold_rad"]
     assert sj == INSTANCES[inst]["joint"], (sj, INSTANCES[inst]["joint"])
     rows, video_saved = [], False
@@ -368,7 +440,8 @@ def run_task(task, policy, video, n_eps, press_rule=False, video_dir=HERE, video
                          theta_start_deg=round(math.degrees(theta_start), 1), theta_target_deg=round(math.degrees(target), 1),
                          final_theta_deg=round(math.degrees(final_theta), 1),
                          final_dq_deg=round(math.degrees(abs(env.d.qpos[env.hq] - q_init)), 1),
-                         max_dq_deg=round(math.degrees(max_dq), 1), wall_s=round(time.time() - t0, 2)))
+                         max_dq_deg=round(math.degrees(max_dq), 1), unlock_step=env.unlock_step,
+                         wall_s=round(time.time() - t0, 2)))
         if video and ep is meta["episodes"][0] and env.frames:     # opening view of the task's first episode
             import imageio
             vdir = video_dir / "videos_ours"
