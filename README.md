@@ -2,7 +2,7 @@
 
 # Actance-driven skill learning
 
-Code of the skill-learning experiments (Fig. 3) of the *Actance* Perspective (Nature, link to be added): two robot
+Code of the skill-learning experiments (Fig. 3) of the *Actance* Perspective (link to be added): two robot
 skills, *hinge-rotation* and *sliding*, trained only on procedurally generated objects in simulation and evaluated
 without fine-tuning on GemBench, LIBERO and CALVIN.
 
