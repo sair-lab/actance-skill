@@ -54,7 +54,7 @@ class ObjectBuilder(Builder):
         (self.out / "assets").mkdir(parents=True, exist_ok=True)
         s = self.scene
         # RLBench's reset_to_demo does not place some objects deterministically (fresh exports resample up to 9 of
-        # the 20 test episodes of 7 tasks), so the test-episode poses come from the frozen Fig. 3a set.
+        # the 20 test episodes of 7 tasks), so the test-episode poses come from the frozen reference set.
         frozen = json.loads((HERE / "episode_poses_seed300.json").read_text())["tasks"].get(task)
         if frozen is not None:
             changed = [e["episode"] for e, f in zip(s["episode_poses"], frozen) if e != f]

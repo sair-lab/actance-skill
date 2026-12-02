@@ -1,5 +1,5 @@
-# LIBERO simulator environment for the drawer evaluations (Fig. 3b, 3c).
-# Versions match the environment that produced the paper results. The policy itself runs in the training
+# LIBERO simulator environment for the drawer evaluations (libero, sweep).
+# Versions match the environment that produced the reference results. The policy itself runs in the training
 # environment (see the top-level requirements) through a subprocess worker.
 --extra-index-url https://download.pytorch.org/whl/cpu
 hf-libero==0.1.4

@@ -9,7 +9,7 @@
 Every job is one simulator process, run at most --jobs at a time, and a job starts only while at least
 --min-free-gb of memory is available. The checkout needs <checkout>/.venv (the training environment), and for
 gembench hinge/assets/gembench, for calvin slide/assets/calvin_mujoco (the converted scene). The commands are the
-README's (Fig. 3a, 3b, 3c and the CALVIN door); outputs go to <out>/<kind>/.
+README's (GemBench, LIBERO drawer, orientation sweep, CALVIN door); outputs go to <out>/<kind>/.
 """
 from __future__ import annotations
 

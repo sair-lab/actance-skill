@@ -1,14 +1,14 @@
 #!/usr/bin/env python
-"""Summarise the sliding-skill evaluations (Fig. 3b, Fig. 3c, CALVIN) from their recordings.
+"""Summarise the sliding-skill evaluations (libero, sweep, CALVIN) from their recordings.
 
-  python tools/summarize_eval.py out/libero        # Fig. 3b: every episode.yaml below the directory
+  python tools/summarize_eval.py out/libero        # libero: every episode.yaml below the directory
   python tools/summarize_eval.py out/calvin        # CALVIN sliding door
-  python tools/summarize_eval.py out/frame_sweep   # Fig. 3c: the rows/*.jsonl written by axis_error_sweep.py
+  python tools/summarize_eval.py out/frame_sweep   # sweep: the rows/*.jsonl written by axis_error_sweep.py
 
 Force metric (the same for all three): the mean net contact force perpendicular to the true sliding axis over the
 contact steps of the complete recording (release tail included), on the handle for the LIBERO drawer and on the whole
-door (handle and panel) for CALVIN, as in Fig. 3; the reported value is its median over episodes (over the successful
-episodes of each tilt for Fig. 3c). Needs only numpy and PyYAML.
+door (handle and panel) for CALVIN; the reported value is its median over episodes (over the successful
+episodes of each tilt for the sweep). Needs only numpy and PyYAML.
 """
 from __future__ import annotations
 

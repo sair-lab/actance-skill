@@ -2,9 +2,8 @@
 
 # Actance-driven skill learning
 
-Code of the skill-learning experiments (Fig. 3) of the *Actance* Perspective (link to be added): two robot
-skills, *hinge-rotation* and *sliding*, trained only on procedurally generated objects in simulation and evaluated
-without fine-tuning on GemBench, LIBERO and CALVIN.
+Two robot skills, *hinge-rotation* and *sliding*, trained only on procedurally generated objects in simulation and
+evaluated without fine-tuning on GemBench, LIBERO and CALVIN.
 
 </div>
 
@@ -56,15 +55,15 @@ LIBERO_CONFIG_PATH=$PWD/.libero .venv-libero/bin/python eval/libero/setup_libero
 
 ## Checkpoints
 
-`checkpoints/hinge.pt` (hinge-rotation) and `checkpoints/slide.pt` (sliding) are the checkpoints of Fig. 3, included
+`checkpoints/hinge.pt` (hinge-rotation) and `checkpoints/slide.pt` (sliding) are the released checkpoints, included
 in this repository and trained by the commands below.
 
 ## Evaluation
 
-All evaluations run on the CPU. On Intel x86 CPUs the episodes are bit-identical to those of the paper; on other CPUs
+All evaluations run on the CPU. On Intel x86 CPUs the episodes are bit-identical to the reference runs; on other CPUs
 single episodes can differ through floating-point differences in the contact simulation.
 
-### Sliding: LIBERO drawer (Fig. 3b, 3c) and CALVIN door
+### Sliding: LIBERO drawer and CALVIN door
 
 ```bash
 # once: convert CALVIN's scene (about 30 s)
@@ -79,14 +78,14 @@ bash tools/eval_slide.sh ../checkpoints/slide.pt out libero       # or one of: l
 
 | Evaluation | Setting |
 |---|---|
-| `libero` (Fig. 3b) | top drawer of LIBERO-goal task 3, its 10 initial states |
-| `sweep` (Fig. 3c) | the observed drawer orientation tilted by 5–45° in 16 directions, from the same 10 states (970 episodes) |
+| `libero` | top drawer of LIBERO-goal task 3, its 10 initial states |
+| `sweep` | the observed drawer orientation tilted by 5–45° in 16 directions, from the same 10 states (970 episodes) |
 | `calvin` | CALVIN's sliding door (scene D), its 10 evaluation starts |
 
 The script runs `JOBS` processes at a time (default 8, each up to 2 GB of memory) and writes every episode
 (`episode.yaml`, with trajectory and contact forces) and a summary per evaluation (`out/summary_*.txt`).
 
-### Hinge-rotation: GemBench (Fig. 3a)
+### Hinge-rotation: GemBench
 
 GemBench's objects come from RLBench, whose licence does not allow redistribution, so they are exported once from the
 GemBench test set into MuJoCo models (about 15 min). This needs a separate environment with CoppeliaSim:
@@ -155,10 +154,6 @@ With less GPU memory, lower the number of environments (on one 16 GB GPU: `NUM_E
 `tests/run_tests.sh` checks that a checkout behaves exactly like a reference commit: the evaluations above (identical
 episodes and the expected numbers of the two checkpoints), short runs of every training stage, the CALVIN scene
 conversion and the GemBench object export. Usage is in its header.
-
-## Citation
-
-*(BibTeX to be added on publication.)*
 
 ## Acknowledgements and licence
 

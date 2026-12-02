@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Evaluate a sliding checkpoint on the CPU, each evaluation followed by its summary (tools/summarize_eval.py):
-#   libero  Fig. 3b: LIBERO-goal task 3 top drawer, 10 initial states, 15 cm opening, LIBERO's success rule (> 14 cm)
-#   sweep   Fig. 3c: the drawer orientation observed by the skill tilted by 5-45 degrees in 16 directions (970 episodes)
+#   libero  LIBERO-goal task 3 top drawer, 10 initial states, 15 cm opening, LIBERO's success rule (> 14 cm)
+#   sweep   the drawer orientation observed by the skill tilted by 5-45 degrees in 16 directions (970 episodes)
 #   calvin  CALVIN sliding door (scene D, converted with sim/calvin/build_calvin_mjcf.py), 5 starts per direction
 #
 # usage (from slide/):  bash tools/eval_slide.sh <checkpoint> <out-dir> [libero] [sweep] [calvin]   (default: all three)

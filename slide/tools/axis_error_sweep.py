@@ -1,14 +1,14 @@
 #!/usr/bin/env python
-"""Fig. 3c: errors in the supplied drawer orientation, for the sliding skill on the LIBERO-goal top drawer (CPU).
+"""Sweep evaluation: errors in the supplied drawer orientation, for the sliding skill on the LIBERO-goal top drawer (CPU).
 
-The policy, controller, scene and initial states are those of Fig. 3b (tools/libero_drawer_gui.py), each episode in
+The policy, controller, scene and initial states are those of the libero evaluation (tools/libero_drawer_gui.py), each episode in
 a freshly created LIBERO env (see the job loop). Only the actance attributes given to the policy are corrupted, and
 only at test time:
   --mode axis   rotate the sliding axis +s (obs 25-27 and its gripper-frame copy 37-39) by delta; the approach
                 normal, bar direction, handle-TCP, s, s*, L and ds/dt stay true.
   --mode frame  rotate approach, axis and bar together (a misperceived cabinet orientation).
 The rotation axes are 16 directions evenly spaced on the circle perpendicular to the true axis (fixed list).
-The force metric is the Fig. 3b one: mean net handle contact force perpendicular to the TRUE sliding axis over
+The force metric is the libero evaluation's: mean net handle contact force perpendicular to the TRUE sliding axis over
 all contact steps of the complete recording (release tail included).
 
   MUJOCO_GL=egl <LIBERO python> tools/axis_error_sweep.py --mode frame --deltas 0,5,10,15,20,30,45 \
@@ -16,7 +16,7 @@ all contact steps of the complete recording (release tail included).
       --release-tail-s 5 --release-quiet-s 0.05 --out out/frame_sweep
 Each episode is recorded (episode.yaml, no video) under <out>/raw/ and summarised as one JSON line in
 <out>/rows/<mode>_<shard>.jsonl.
---target-cm 15 --success-rule libero gives the Fig. 3b standard (15 cm command, success = LIBERO Open, > 14 cm);
+--target-cm 15 --success-rule libero gives the libero evaluation's standard (15 cm command, success = LIBERO Open, > 14 cm);
 the defaults are a 14 cm command and the policy's +-5 mm settle rule.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import libero_drawer_gui as G  # noqa: E402
-from summarize_eval import force_summary  # noqa: E402  (the Fig. 3b force metric)
+from summarize_eval import force_summary  # noqa: E402  (the libero evaluation's force metric)
 
 N_DIRECTIONS = 16
 PERT = {"mode": "axis", "delta": 0.0, "k": np.array([1.0, 0.0, 0.0])}
@@ -121,7 +121,7 @@ def main() -> None:
     p.add_argument("--target-cm", type=float, default=14.0, help="Commanded opening given to the policy.")
     p.add_argument("--success-rule", choices=("policy", "libero"), default="policy",
                    help="policy: within min(5 mm, 20%%) of the command and slower than 1 cm/s for 5 steps; "
-                        "libero: LIBERO Open (top drawer > 14 cm), as Fig. 3b.")
+                        "libero: LIBERO Open (top drawer > 14 cm), as in the libero evaluation.")
     p.add_argument("--release-quiet-s", type=float, default=0.5,
                    help="Contact-free time that ends the tail; 0.05 stops at the first contact-free step (for a policy "
                         "that releases the handle itself, as trained with train_slide.sh RELEASE=1).")
@@ -186,7 +186,7 @@ def main() -> None:
                 done, released = extra.pop("success"), extra["handle_released_step"] is not None
             while not args.terminate and episode.steps < run.max_steps and not done:
                 done = episode.step(policy(driver.observation()))
-            if done and not args.terminate:  # same release tail as the Fig. 3b recording
+            if done and not args.terminate:  # same release tail as the libero evaluation's recording
                 quiet = 0
                 for _ in range(tail_steps):
                     episode.step(policy(driver.observation()))
