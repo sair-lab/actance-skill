@@ -16,10 +16,12 @@ Per task and episode (assets/gembench/objects/<task>/<task>.json = GemBench seed
   theta_init - threshold - 5 deg (floored at 0);
 - object joints as in the task's RLBench (CoppeliaSim) scene, read from export/<task>_ep0/scene.json:
   range = the joint interval; motor off -> free joint; motor on with target velocity 0 and maximum force F ->
-  Coulomb friction F; motor locked at zero velocity -> rigidly locked (joint equality) until the task unlocks it
-  (open_door / open_door2: the door opens only after its lever handle has turned more than 25 deg, as in RLBench's
-  OpenDoor task), then friction F; motor in position control (the door's lever handle) -> torque-limited position
-  servo to its start angle (maximum torque F); the lever handle is a joint, not welded as in training;
+  Coulomb friction F; motor in position control (the door's lever handle) -> torque-limited position servo to its
+  start angle (maximum torque F); the lever handle is a joint, not welded as in training;
+  door lock: RLBench's open_door / open_door2 keep the door locked until its lever handle has turned more than
+  25 deg. The skill has no handle-turning step, so the lock is removed by default (the door then has friction F
+  from the start); DOOR_LOCK = True (ee_gembench_eval.py --door-lock) restores it: the motor locked at zero velocity
+  becomes a joint equality, released when the handle has turned more than 25 deg;
   moving-part mass from the MJCF (no randomisation);
 - actance: ground truth.
 The policy's observation (the training environment's, rev_rl/prop_env.py): arm q in joint-limit units
@@ -57,6 +59,7 @@ CONFIG = json.loads((HINGE / "scene/config.json").read_text())
 GRAVITY = [0.0, 0.0, -9.81]
 for _info in INSTANCES.values():       # evaluation only: the door's lever handle keeps its joint (welded in training)
     _info.pop("weld", None)
+DOOR_LOCK = False                      # RLBench's door lock (see the module docstring)
 # RLBench task logic: task -> (locked joint, joint that unlocks it, angle it must turn)
 UNLOCK = {"open_door": ("door_frame_joint", "door_handle_joint", math.radians(25.0)),
           "open_door2": ("door_frame_joint", "door_handle_joint", math.radians(25.0))}
@@ -168,7 +171,7 @@ class Episode:
                 spec.joint("obj/" + name)
             except Exception:
                 continue
-            if j["motor_enabled"] and j["locked_at_zero_velocity"] and abs(j["target_velocity"]) < 1e-6:
+            if DOOR_LOCK and j["motor_enabled"] and j["locked_at_zero_velocity"] and abs(j["target_velocity"]) < 1e-6:
                 spec.add_equality(type=mujoco.mjtEq.mjEQ_JOINT, name="lock/" + name, name1="obj/" + name,
                                   objtype=mujoco.mjtObj.mjOBJ_JOINT)
             if j["motor_enabled"] and j["control_loop_enabled"]:
@@ -230,7 +233,7 @@ class Episode:
             self.rl[name] = dict(qadr=int(m.jnt_qposadr[jid]), dof=dof, F=j["max_force"],
                                  eq=nid(mujoco.mjtObj.mjOBJ_EQUALITY, "lock/" + name),
                                  act=nid(mujoco.mjtObj.mjOBJ_ACTUATOR, "servo/" + name))
-        self.unlock = UNLOCK.get(self.task)
+        self.unlock = UNLOCK.get(self.task) if DOOR_LOCK else None
         self.unlock_step = None
 
     # ---------------------------------------------------------------- reset

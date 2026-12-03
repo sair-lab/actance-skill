@@ -3,7 +3,7 @@
 
   python tests/compare_eval.py {gembench,libero,frame,calvin} <old out> <new out>
 
-gembench  per-episode rows identical (wall-clock time excluded), per-task successes = EXPECTED_GEMBENCH (203 / 240)
+gembench  per-episode rows identical (wall-clock time excluded), per-task successes = EXPECTED_GEMBENCH (223 / 240)
 libero    episode.yaml trajectories and outcomes identical (paths and timestamps excluded); per-state mean
           perpendicular handle force over contact steps = EXPECTED_LIBERO (3 decimals)
 frame     sweep rows identical (record paths excluded)
@@ -22,7 +22,7 @@ import numpy as np
 import yaml
 
 # expected values of checkpoints/hinge.pt and checkpoints/slide.pt (the latter with the scripted release)
-EXPECTED_GEMBENCH = {"close_microwave2": 18, "close_fridge2": 20, "close_laptop_lid2": 7, "open_door2": 0,
+EXPECTED_GEMBENCH = {"close_microwave2": 18, "close_fridge2": 20, "close_laptop_lid2": 7, "open_door2": 20,
                      "open_box2": 20, "open_microwave": 20, "open_fridge": 20, "open_laptop_lid": 20, "close_door": 20,
                      "close_box": 18, "close_grill": 20, "toilet_seat_up": 20}
 EXPECTED_LIBERO = (3.077, 3.086, 3.050, 2.885, 3.113, 2.794, 2.972, 2.956, 2.774, 3.053)

@@ -1,10 +1,10 @@
 """Zero-shot GemBench evaluation of the hinge-rotation skill (an end-effector actor trained on procedural props,
 e.g. checkpoints/hinge.pt) with the harness gembench_eval.py next to this file (GemBench hinged tasks
-x 20 GemBench episodes, same scenes, starts, RLBench joint settings and door lock, gravity, theta* rule, RLBench
-JointCondition success, GemBench q0 start, ground-truth actance).
+x 20 GemBench episodes, same scenes, starts, RLBench joint settings (door lock removed unless --door-lock), gravity,
+theta* rule, RLBench JointCondition success, GemBench q0 start, ground-truth actance).
 
   <training venv python> ee_gembench_eval.py --checkpoint <actor.pt> --out-dir <dir> [--press-rule] [--tasks a,b]
-      [--video]
+      [--video] [--door-lock]
 """
 import argparse
 import json
@@ -69,13 +69,16 @@ def main():
     p.add_argument("--press-rule", action="store_true", help="press flag 1 for the harness's PRESS_TASKS, else 0")
     p.add_argument("--video", action="store_true",
                    help="save the first successful episode per task to <out-dir>/videos_ours/<task>.mp4")
+    p.add_argument("--door-lock", action="store_true",
+                   help="keep RLBench's door lock (open_door, open_door2: the handle must turn > 25 deg first)")
     p.add_argument("--video-tail-s", type=float, default=1.0, help="seconds filmed after success (video only)")
     a = p.parse_args()
+    H.DOOR_LOCK = a.door_lock
     policy = EEPolicy(str(a.checkpoint))
     out = {"method": "hinge-rotation skill, end-effector policy (zero-shot, prop-trained), GemBench harness",
            "checkpoint": str(a.checkpoint), "checkpoint_iteration": policy.info.get("iteration"),
            "observation_layout": policy.info.get("observation_layout"), "pad_encoding": policy.pad_encoding,
-           "pads": policy.pads, "press_rule": a.press_rule, "actance_dr": False, "tasks": {}, "episodes": {}}
+           "pads": policy.pads, "press_rule": a.press_rule, "door_lock": a.door_lock, "actance_dr": False, "tasks": {}, "episodes": {}}
     for task in a.tasks.split(","):
         s, rows = H.run_task(task, policy, a.video, a.episodes, a.press_rule, a.out_dir, a.video_tail_s)
         s["press_flag"] = 1 if a.press_rule and task in H.PRESS_TASKS else 0
