@@ -5,11 +5,11 @@
 the skill's observation and end-effector action executor (CalvinSlide below); commanded s* = s0 +- 0.165 m (clamped to
 the joint range). Run with ../.venv/bin/python.
 
-After CALVIN's success the policy keeps running (still recorded) until the door has had no
+After success the policy keeps running (still recorded) until the door has had no
 contact for --release-quiet-s (the wrench is back to zero), at most --release-tail-s longer.
 
 The initial state is assets/calvin_mujoco/initial_states/<task>_<i>.npz (CALVIN's evaluation initial conditions,
-recorded in its PyBullet simulator). The episode stops at CALVIN's success (door moved 0.15 m) or --max-steps.
+recorded in its PyBullet simulator). The episode stops at success (door moved 0.14 m, the LIBERO evaluation's opening threshold) or --max-steps.
 Output: <out>/<timestamp>_<task>_i<i>/episode.yaml + frontview.mp4 (see sim/calvin/calvin_recording.py).
 """
 
@@ -33,7 +33,7 @@ from slide_rl.ee_control import ee_joint_step  # noqa: E402
 
 STATES = ROOT / "assets/calvin_mujoco/initial_states"
 TASKS = ("move_slider_left", "move_slider_right")
-CALVIN_SUCCESS_M = 0.15          # CALVIN move_door_rel: the door moved 0.15 m the task's way
+CALVIN_SUCCESS_M = 0.14          # success: the door moved 0.14 m the task's way (as LIBERO's > 14 cm)
 CALVIN_COMMAND_M = 0.165         # commanded travel s* - s0
 
 
@@ -222,7 +222,7 @@ def main() -> None:
     path = recorder.finish({"success": done, "end_reason": "calvin_success" if done else "step_limit",
                             "success_step": success_step, "door_released_step": released_step,
                             "recorded_after_success_s": round((recorder.steps - success_step) * dt, 3) if done else 0.0,
-                            "success_rule": "CALVIN move_door_rel: base__slide moved 0.15 m the task's way", **extra})
+                            "success_rule": "base__slide moved 0.14 m the task's way", **extra})
     print(f"[{args.policy}] {args.task} init {args.init}: success={done} at step {success_step}, released at "
           f"{released_step}, recorded {recorder.steps} steps; door moved "
           f"{sign * (sensor.door() - recorder.door_start) * 100:+.1f} cm -> {path}", flush=True)

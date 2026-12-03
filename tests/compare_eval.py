@@ -8,7 +8,7 @@ libero    episode.yaml trajectories and outcomes identical (paths and timestamps
           perpendicular handle force over contact steps = EXPECTED_LIBERO (3 decimals)
 frame     sweep rows identical (record paths excluded)
 calvin    episode.yaml trajectories and outcomes identical; per-direction mean over the starts of the mean
-          perpendicular force (net door contact wrench perpendicular to the slide axis, world x, over contact steps)
+          perpendicular force (net handle contact force perpendicular to the slide axis, world x, over contact steps)
           = EXPECTED_CALVIN (3 decimals)
 Exit code 0 when everything matches.
 """
@@ -26,7 +26,7 @@ EXPECTED_GEMBENCH = {"close_microwave2": 18, "close_fridge2": 20, "close_laptop_
                      "open_box2": 20, "open_microwave": 20, "open_fridge": 20, "open_laptop_lid": 20, "close_door": 20,
                      "close_box": 18, "close_grill": 20, "toilet_seat_up": 20}
 EXPECTED_LIBERO = (3.077, 3.086, 3.050, 2.885, 3.113, 2.794, 2.972, 2.956, 2.774, 3.053)
-EXPECTED_CALVIN = {"left": 7.006, "right": 22.979}   # door wrench
+EXPECTED_CALVIN = {"left": 7.006, "right": 18.600}   # handle wrench
 
 
 def load_yaml(path: Path) -> dict:
@@ -129,7 +129,7 @@ def main() -> None:
                 print(f"{direction} init {i}: success {eps[1]['outcome']['success']} steps {eps[1]['outcome']['steps']} "
                       f"handle {per['handle'][-1]:.3f} N door {per['door'][-1]:.3f} N trajectories identical {same}")
             means = {k: float(np.mean(v)) for k, v in per.items()}
-            match = round(means["door"], 3) == EXPECTED_CALVIN[direction] or round(means["handle"], 3) == EXPECTED_CALVIN[direction]
+            match = round(means["handle"], 3) == EXPECTED_CALVIN[direction]
             ok &= match
             print(f"{direction}: mean perpendicular force handle {means['handle']:.3f} N, door {means['door']:.3f} N "
                   f"(expected {EXPECTED_CALVIN[direction]:.3f}) {'OK' if match else 'MISMATCH'}")

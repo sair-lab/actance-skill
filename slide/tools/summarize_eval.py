@@ -6,9 +6,8 @@
   python tools/summarize_eval.py out/frame_sweep   # sweep: the rows/*.jsonl written by axis_error_sweep.py
 
 Force metric (the same for all three): the mean net contact force perpendicular to the true sliding axis over the
-contact steps of the complete recording (release tail included), on the handle for the LIBERO drawer and on the whole
-door (handle and panel) for CALVIN; the reported value is its median over episodes (over the successful
-episodes of each tilt for the sweep). Needs only numpy and PyYAML.
+contact steps of the complete recording (release tail included), on the handle (LIBERO drawer and CALVIN door);
+the reported value is its median over episodes (over the successful episodes of each tilt for the sweep). Needs only numpy and PyYAML.
 """
 from __future__ import annotations
 
@@ -23,18 +22,16 @@ CALVIN_AXIS = (1.0, 0.0, 0.0)  # CALVIN recordings: world x is the slide directi
 
 
 def force_summary(episode_yaml: pathlib.Path) -> dict:
-    """Perpendicular / axial net force over the contact steps of one recording (episode.yaml): on the handle, or on
-    the whole door for CALVIN recordings (which also record door_wrench)."""
+    """Perpendicular / axial net handle contact force over the contact steps of one recording (episode.yaml)."""
     import yaml
 
     ep = yaml.load(episode_yaml.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
     tr = ep["trajectory"]
-    body = "door" if "door_wrench" in tr else "handle"
-    w = np.asarray(tr[f"{body}_wrench"], float)[:, :3]
+    w = np.asarray(tr["handle_wrench"], float)[:, :3]
     axis = np.asarray(ep["meta"]["frames"].get("open_direction_world", CALVIN_AXIS), float)
     along = w @ axis
     perp = np.linalg.norm(w - np.outer(along, axis), axis=1)
-    contact = np.asarray(tr[f"{body}_contacts"]) > 0
+    contact = np.asarray(tr["handle_contacts"]) > 0
     contact[0] = False  # row 0 is the state before the first action
     out = ep["outcome"]
     tail = {"final_opening_cm": round(out["final_opening_m"] * 100, 3)}
